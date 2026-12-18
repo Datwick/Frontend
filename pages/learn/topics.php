@@ -1,3 +1,11 @@
+<?php
+require __DIR__ . '/../../session.php';
+if (!$user) {
+    http_response_code(403);
+    exit;
+}
+header('Content-Type: application/javascript; charset=utf-8');
+?>
 // Home and the study page share this list. Each card contains a question and an answer.
 const topics = [
     {

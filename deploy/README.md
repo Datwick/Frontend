@@ -44,7 +44,15 @@ What goes where:
 | `API_SCOPE` | `api://<client ID of the backend>/access_as_user` |
 | `BACKEND_URL` | URL of the backend. `http://lernzeit-backend:8080` if the backend container runs on the same host in the `lernzeit` network, otherwise the URL under which the backend is reachable, e.g. `https://<backend-domain>` |
 
-Never commit `.env` files.
+Never commit .env files.
+
+### Microsoft sign-in for BS Linz 2
+
+Register a single-tenant **Web** application in the school's Microsoft Entra tenant. Register the exact callback URL from REDIRECT_URI. Use the tenant and application GUIDs and the secret value in the private environment file.
+
+Create two app roles for users and groups with values `Student` and `Teacher`. In Enterprise applications, enable **Assignment required** and assign only verified BS Linz 2 students and teachers to their respective roles. The application checks the tenant and either role in the ID token. Test both roles and an unassigned account before release.
+
+The sign-in flow uses OpenID Connect with PKCE. The PHP session ends on local logout or after at most one hour. API_SCOPE and BACKEND_URL are reserved for future API integration.
 
 ## 3. Build and start the frontend image
 

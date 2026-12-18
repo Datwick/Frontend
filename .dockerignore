@@ -5,4 +5,7 @@
 Dockerfile
 deploy
 node_modules
-AGENTS.md
+**/.env
+**/.env.*
+vendor
+.vscode
