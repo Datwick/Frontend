@@ -1,0 +1,8 @@
+.git
+.github
+.gitignore
+.dockerignore
+Dockerfile
+deploy
+node_modules
+AGENTS.md
