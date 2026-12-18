@@ -1,3 +1,6 @@
+<?php
+require __DIR__ . '/../../auth/session.php';
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,16 +13,13 @@
     <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-    <header class="site-header" lang="de"></header>
-    <script src="../../partials/header.js"></script>
+    <?php require __DIR__ . '/../../partials/header.php'; ?>
     <main class="container py-4">
         <h1>404 - Page not found</h1>
         <p>The requested page could not be found.</p>
-        <a href="../../index.html">Back to home</a>
+        <a href="../../index.php">Back to home</a>
     </main>
 
-    <footer class="site-footer" lang="de"></footer>
-    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../../partials/footer.js"></script>
+    <?php require __DIR__ . '/../../partials/footer.php'; ?>
 </body>
 </html>
