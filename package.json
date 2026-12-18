@@ -1,0 +1,7 @@
+{
+  "name": "lernzeit-frontend",
+  "private": true,
+  "dependencies": {
+    "bootstrap": "^5.3.0"
+  }
+}

@@ -1,0 +1,193 @@
+@font-face {
+    font-family: "Plus Jakarta Sans";
+    src: url("assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2") format("woff2");
+    font-weight: 200 800;
+    font-display: optional;
+}
+
+:root {
+    --bs-body-font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    --bs-body-color: #18243b;
+    --bs-secondary-rgb: 86, 101, 125;
+    --bs-border-color: #dfe5ee;
+    --accent: #215be5;
+}
+
+html {
+    scrollbar-gutter: stable;
+}
+
+.site-header {
+    min-height: calc(2rem + 45px);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: #f7f9fc;
+}
+
+main {
+    flex: 1;
+}
+
+.container {
+    max-width: 1080px;
+    padding-inline: clamp(1.25rem, 4vw, 2rem);
+}
+
+main h1,
+main h2,
+main h3,
+.navbar-brand {
+    font-weight: 700;
+    letter-spacing: -.035em;
+    color: var(--bs-body-color);
+}
+
+.nav-link,
+.btn,
+.form-label {
+    font-weight: 600;
+}
+
+.nav-link {
+    color: #536076;
+}
+
+a,
+.nav-link[aria-current],
+.nav-link:hover,
+.topic:hover h3 {
+    color: var(--accent);
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: .55rem;
+    min-height: 42px;
+    border-radius: .5rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: #194bc4;
+    --bs-btn-hover-border-color: #194bc4;
+}
+
+.intro {
+    padding-block: clamp(3rem, 8vh, 6rem);
+}
+
+.intro h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin-bottom: 1rem;
+}
+
+.card {
+    --bs-card-border-radius: .9rem;
+    box-shadow: 0 3px 8px rgb(22 46 86 / 4%);
+}
+
+.topic:hover,
+.topic:focus-visible {
+    border-color: var(--accent);
+}
+
+.topic-icon {
+    padding: .65rem;
+    border-radius: .7rem;
+    background: #e9f0ff;
+    color: var(--accent);
+}
+
+.col:nth-child(3n+2) .topic-icon {
+    background: #def6f0;
+    color: #087c68;
+}
+
+.col:nth-child(3n+3) .topic-icon {
+    background: #f1ebff;
+    color: #7342cb;
+}
+
+.account,
+.lesson {
+    padding-block: clamp(2rem, 5vh, 4rem);
+    max-width: 510px;
+}
+
+.lesson {
+    max-width: 740px;
+}
+
+.form-control {
+    min-height: 46px;
+    border-color: #c8d1df;
+}
+
+.form-label {
+    font-size: .925rem;
+}
+
+.password-toggle {
+    position: absolute;
+    inset: 1px 1px 1px auto;
+    width: 44px;
+    border-radius: .375rem;
+    background: transparent;
+    border: 0;
+    color: #526179;
+}
+
+.password-toggle:hover {
+    color: var(--accent);
+    background: #edf3ff;
+}
+
+input[type="password"]+.password-toggle .eye-slash,
+#formStatus:empty {
+    display: none;
+}
+
+.site-footer {
+    background: white;
+    border-top: 1px solid var(--bs-border-color);
+}
+
+.help-link {
+    color: inherit;
+    border: 0;
+    background: transparent;
+    font-size: .875rem;
+    padding: .5rem 0;
+}
+
+.help-link:hover {
+    text-decoration: underline;
+}
+
+@media (min-width: 576px) {
+    .nav-link[aria-current] {
+        position: relative;
+    }
+
+    .nav-link[aria-current]::after {
+        content: "";
+        position: absolute;
+        inset: auto .5rem -1.15rem;
+        height: 3px;
+        background: currentColor;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 920px) {
+    .topic h3 {
+        font-size: 1.05rem;
+    }
+}
