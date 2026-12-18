@@ -13,7 +13,7 @@ function storeCallback(string $result): void
     $entry = [
         'time' => gmdate('c'),
         'method' => $_SERVER['REQUEST_METHOD'] ?? '',
-        'uri' => '/callback.php',
+        'uri' => '/auth/callback.php',
         'has_code' => isset($_GET['code']),
         'has_state' => isset($_GET['state']),
         'has_error' => isset($_GET['error']),
@@ -54,8 +54,8 @@ if (!$startingLogin && (!isset($_GET['code'], $_GET['state']) || !is_string($_GE
 }
 
 try {
-    $autoload = dirname(__DIR__) . '/vendor/autoload.php';
-    require is_file($autoload) ? $autoload : __DIR__ . '/vendor/autoload.php';
+    $autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
+    require is_file($autoload) ? $autoload : dirname(__DIR__) . '/vendor/autoload.php';
 
     $issuer = "https://login.microsoftonline.com/$tenantId/v2.0";
     $oidc = new OpenIDConnectClient($issuer, $clientId, $clientSecret);

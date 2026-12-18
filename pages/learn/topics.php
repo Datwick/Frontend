@@ -1,5 +1,5 @@
 <?php
-require __DIR__ . '/../../session.php';
+require __DIR__ . '/../../auth/session.php';
 if (!$user) {
     http_response_code(403);
     exit;

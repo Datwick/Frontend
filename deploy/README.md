@@ -40,7 +40,7 @@ What goes where:
 | Value | Contents |
 |---|---|
 | `TENANT_ID`, `CLIENT_ID`, `CLIENT_SECRET` | from the app registration in Entra |
-| `REDIRECT_URI` | `http://localhost:8081/callback.php` locally, `https://<domain>/callback.php` on a server. The same address must be registered as a redirect URI in Entra. |
+| `REDIRECT_URI` | `http://localhost:8081/auth/callback.php` locally, `https://<domain>/auth/callback.php` on a server. The same address must be registered as a redirect URI in Entra. |
 | `API_SCOPE` | `api://<client ID of the backend>/access_as_user` |
 | `BACKEND_URL` | URL of the backend. `http://lernzeit-backend:8080` if the backend container runs on the same host in the `lernzeit` network, otherwise the URL under which the backend is reachable, e.g. `https://<backend-domain>` |
 

@@ -7,7 +7,7 @@
                 Lernzeit
             </a>
             <?php if ($user): ?>
-                <form class="order-sm-last ms-auto d-flex align-items-center gap-2" method="post" action="/logout.php">
+                <form class="order-sm-last ms-auto d-flex align-items-center gap-2" method="post" action="/auth/logout.php">
                     <span class="d-none d-md-inline"><?= htmlspecialchars($user['name'], ENT_QUOTES, 'UTF-8') ?></span>
                     <input type="hidden" name="token" value="<?= $_SESSION['logoutToken'] ?>">
                     <button class="btn btn-outline-primary" type="submit">Abmelden</button>

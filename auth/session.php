@@ -4,10 +4,10 @@ $tenantId = strtolower(getenv('TENANT_ID') ?: '');
 $clientId = getenv('CLIENT_ID') ?: '';
 $clientSecret = getenv('CLIENT_SECRET') ?: '';
 $guid = '/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/iD';
-$localLogin = preg_match('~^http://localhost(:[0-9]+)?/callback\.php$~D', $redirectUri);
+$localLogin = preg_match('~^http://localhost(:[0-9]+)?/auth/callback\.php$~D', $redirectUri);
 $loginConfigured = preg_match($guid, $tenantId) && preg_match($guid, $clientId)
     && $clientSecret !== '' && !str_starts_with($clientSecret, '<')
-    && ($localLogin || preg_match('~^https://[a-z0-9.-]+(:[0-9]+)?/callback\.php$~iD', $redirectUri));
+    && ($localLogin || preg_match('~^https://[a-z0-9.-]+(:[0-9]+)?/auth/callback\.php$~iD', $redirectUri));
 
 ini_set('session.use_strict_mode', '1');
 session_name('lernzeit');
