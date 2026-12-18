@@ -4,8 +4,13 @@
 .dockerignore
 Dockerfile
 deploy
-node_modules
+.vscode
+**/node_modules
+**/vendor
+**/callback-data
 **/.env
 **/.env.*
-vendor
-.vscode
+**/.npmrc
+**/auth.json
+**/*.log
+**/*.[mM][dD]

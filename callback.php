@@ -1,43 +1,21 @@
 <?php
 use Jumbojett\OpenIDConnectClient;
 
-require __DIR__ . '/session.php';
+require __DIR__ . '/auth/session.php';
 header('Referrer-Policy: no-referrer');
 
-function storeCallback(string $result): void
-{
-    $dataDir = '/var/lib/lernzeit';
-    $maxFiles = 1000;
+require __DIR__ . '/auth/callbackLog.php';
 
-    // Record diagnostic information without storing authentication credentials.
-    $entry = [
-        'time' => gmdate('c'),
-        'method' => $_SERVER['REQUEST_METHOD'] ?? '',
-        'uri' => '/auth/callback.php',
-        'has_code' => isset($_GET['code']),
-        'has_state' => isset($_GET['state']),
-        'has_error' => isset($_GET['error']),
-        'result' => $result,
-    ];
-
-    try {
-        $json = json_encode($entry, JSON_PRETTY_PRINT | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
-        $existing = glob($dataDir . '/callback-*.json', GLOB_NOSORT);
-        if ($existing !== false && count($existing) < $maxFiles) {
-            $file = sprintf('%s/callback-%s-%s.json', $dataDir, gmdate('Ymd-His'), bin2hex(random_bytes(4)));
-            if (@file_put_contents($file, $json, LOCK_EX) !== false) {
-                return;
-            }
-        }
-        error_log('callback.php: could not store diagnostic entry');
-    } catch (Throwable $error) {
-        error_log('callback.php: could not store diagnostic entry');
-    }
-}
+// The OpenID client exits during redirects. Write one entry per request.
+$callbackResult = 'failed';
+register_shutdown_function(function () use (&$callbackResult) {
+    storeCallback($callbackResult);
+});
 
 function loginFailed(string $reason): never
 {
-    storeCallback($reason);
+    global $callbackResult;
+    $callbackResult = $reason;
     $_SESSION = ['loginError' => $reason];
     header('Location: /pages/login/login.php', true, 303);
     exit;
@@ -54,8 +32,8 @@ if (!$startingLogin && (!isset($_GET['code'], $_GET['state']) || !is_string($_GE
 }
 
 try {
-    $autoload = dirname(__DIR__, 2) . '/vendor/autoload.php';
-    require is_file($autoload) ? $autoload : dirname(__DIR__) . '/vendor/autoload.php';
+    $autoload = dirname(__DIR__) . '/vendor/autoload.php';
+    require is_file($autoload) ? $autoload : __DIR__ . '/vendor/autoload.php';
 
     $issuer = "https://login.microsoftonline.com/$tenantId/v2.0";
     $oidc = new OpenIDConnectClient($issuer, $clientId, $clientSecret);
@@ -68,7 +46,7 @@ try {
     $oidc->setCodeChallengeMethod('S256');
     $oidc->setTokenEndpointAuthMethodsSupported(['client_secret_post']);
     if ($startingLogin) {
-        storeCallback('started');
+        $callbackResult = 'started';
     }
     if (!$oidc->authenticate()) {
         loginFailed('failed');
@@ -87,7 +65,7 @@ try {
         'expires' => min((int) $claims->exp, time() + 3600),
         'logoutToken' => bin2hex(random_bytes(32)),
     ];
-    storeCallback('authenticated');
+    $callbackResult = 'authenticated';
     header('Location: /index.php', true, 303);
     exit;
 } catch (Throwable $error) {

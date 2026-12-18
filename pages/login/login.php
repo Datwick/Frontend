@@ -35,7 +35,7 @@ unset($_SESSION['loginError']);
                             : 'Anmeldung fehlgeschlagen. Bitte versuche es erneut.' ?>
                     </p>
                 <?php endif; ?>
-                <a class="btn btn-primary" href="/auth/callback.php?start=1">Mit Microsoft anmelden</a>
+                <a class="btn btn-primary" href="/callback.php?start=1">Mit Microsoft anmelden</a>
             <?php endif; ?>
         </section>
     </main>
