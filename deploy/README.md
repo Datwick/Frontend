@@ -7,7 +7,7 @@ This folder contains everything needed to run the PHP frontend with Docker, eith
 | `deploy/frontend/` | PHP frontend |
 | `deploy/nginx/` | Example vHost for the server |
 
-Requirement: Docker with Compose (Docker Desktop or Docker Engine). The frontend needs a running backend, see `deploy/README.md` in the backend repository.
+Requirement: Docker with Compose (Docker Desktop or Docker Engine). The frontend needs a reachable backend. The backend can run on the same host (see `deploy/README.md` in the backend repository) or anywhere else.
 
 Run all commands from the **root of the repository**. They work the same in PowerShell and Bash unless stated otherwise.
 
@@ -17,7 +17,7 @@ Run all commands from the **root of the repository**. They work the same in Powe
 docker network create lernzeit
 ```
 
-If Docker reports `already exists`, the network is already there, for example because the backend is already set up. That is not an error.
+If Docker reports `already exists`, the network is already there, for example because the backend is already set up. That is not an error. The network is needed even if the backend runs elsewhere, because the Compose file uses it.
 
 ## 2. Create the `.env` file
 
@@ -42,7 +42,7 @@ What goes where:
 | `TENANT_ID`, `CLIENT_ID`, `CLIENT_SECRET` | from the app registration in Entra |
 | `REDIRECT_URI` | `http://localhost:8081/callback.php` locally, `https://<domain>/callback.php` on a server. The same address must be registered as a redirect URI in Entra. |
 | `API_SCOPE` | `api://<client ID of the backend>/access_as_user` |
-| `BACKEND_URL` | stays `http://lernzeit-backend:8080` |
+| `BACKEND_URL` | URL of the backend. `http://lernzeit-backend:8080` if the backend container runs on the same host in the `lernzeit` network, otherwise the URL under which the backend is reachable, e.g. `https://<backend-domain>` |
 
 Never commit `.env` files.
 
