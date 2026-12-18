@@ -1,0 +1,17 @@
+name: lernzeit-frontend
+
+services:
+  frontend:
+    image: lernzeit-frontend:latest
+    pull_policy: never
+    container_name: lernzeit-frontend
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "127.0.0.1:8081:80"
+    networks:
+      - lernzeit
+
+networks:
+  lernzeit:
+    external: true
