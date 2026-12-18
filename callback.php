@@ -1,8 +1,8 @@
 <?php
 
-$logFile = '/var/lib/lernzeit/callback.log';
+$dataDir = '/var/lib/lernzeit';
 $maxBodyBytes = 65536;
-$maxLogBytes = 10 * 1024 * 1024;
+$maxFiles = 1000;
 
 $rawBody = file_get_contents('php://input', false, null, 0, $maxBodyBytes + 1);
 if ($rawBody === false) {
@@ -21,28 +21,19 @@ $entry = [
     'body_truncated' => strlen($rawBody) > $maxBodyBytes,
 ];
 
-$line = json_encode($entry, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
+$json = json_encode($entry, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE) . "\n";
 
-clearstatcache();
 $stored = false;
-if (!file_exists($logFile) || filesize($logFile) < $maxLogBytes) {
-    $stored = @file_put_contents($logFile, $line, FILE_APPEND | LOCK_EX) !== false;
+$existing = glob($dataDir . '/callback-*.json', GLOB_NOSORT);
+if ($existing !== false && count($existing) < $maxFiles) {
+    $file = sprintf('%s/callback-%s-%s.json', $dataDir, gmdate('Ymd-His'), bin2hex(random_bytes(4)));
+    $stored = @file_put_contents($file, $json, LOCK_EX) !== false;
 }
 
-http_response_code($stored ? 200 : 503);
-header('Content-Type: text/html; charset=utf-8');
+if (!$stored) {
+    error_log('callback.php: could not store request in ' . $dataDir);
+}
+
 header('Cache-Control: no-store');
 header('Referrer-Policy: no-referrer');
-?>
-<!DOCTYPE html>
-<html lang="de">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Anmeldung | Lernzeit</title>
-</head>
-<body>
-    <p><?= $stored ? 'Daten empfangen.' : 'Daten konnten nicht gespeichert werden.' ?></p>
-    <p><a href="index.html">Zur Startseite</a></p>
-</body>
-</html>
+header('Location: /', true, 303);

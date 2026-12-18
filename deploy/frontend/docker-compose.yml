@@ -10,12 +10,9 @@ services:
     ports:
       - "127.0.0.1:8081:80"
     volumes:
-      - callback-data:/var/lib/lernzeit
+      - ./callback-data:/var/lib/lernzeit
     networks:
       - lernzeit
-
-volumes:
-  callback-data:
 
 networks:
   lernzeit:
