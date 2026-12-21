@@ -5,6 +5,7 @@ require __DIR__ . '/auth/session.php';
 header('Referrer-Policy: no-referrer');
 
 require __DIR__ . '/auth/callbackLog.php';
+require __DIR__ . '/auth/backend.php';
 
 // The OpenID client exits during redirects. Write one entry per request.
 $callbackResult = 'failed';
@@ -42,7 +43,7 @@ try {
         'code_challenge_methods_supported' => ['S256'],
     ]);
     $oidc->setRedirectURL($redirectUri);
-    $oidc->addScope(['profile']);
+    $oidc->addScope(loginScopes());
     $oidc->setCodeChallengeMethod('S256');
     $oidc->setTokenEndpointAuthMethodsSupported(['client_secret_post']);
     if ($startingLogin) {
@@ -52,17 +53,26 @@ try {
         loginFailed('failed');
     }
     $claims = $oidc->getVerifiedClaims();
-    $roles = $claims->roles ?? [];
     if (($claims->tid ?? '') !== $tenantId || ($claims->iss ?? '') !== $issuer
-        || ($claims->aud ?? '') !== $clientId || empty($claims->oid)
-        || !is_array($roles) || (!in_array('Student', $roles, true) && !in_array('Teacher', $roles, true))) {
+        || ($claims->aud ?? '') !== $clientId || empty($claims->oid)) {
         loginFailed('denied');
+    }
+
+    $tokens = backendTokens((array) $oidc->getTokenResponse());
+    $me = callBackend('GET', '/api/me', $tokens);
+    if ($me['status'] === 403) {
+        loginFailed('denied');
+    }
+    if ($me['status'] !== 200 || !in_array($me['body']['role'] ?? null, ['Student', 'Teacher'], true)) {
+        error_log('Backend sign-in check failed with status ' . $me['status']);
+        loginFailed('failed');
     }
 
     session_regenerate_id(true);
     $_SESSION = [
-        'user' => ['id' => $claims->oid, 'name' => $claims->name ?? 'Schulkonto'],
-        'expires' => min((int) $claims->exp, time() + 3600),
+        'user' => ['id' => $claims->oid, 'name' => $claims->name ?? 'Schulkonto', 'role' => $me['body']['role']],
+        ...$tokens,
+        'lastSeen' => time(),
         'logoutToken' => bin2hex(random_bytes(32)),
     ];
     $callbackResult = 'authenticated';

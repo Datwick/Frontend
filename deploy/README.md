@@ -41,8 +41,8 @@ What goes where:
 |---|---|
 | `TENANT_ID`, `CLIENT_ID`, `CLIENT_SECRET` | from the app registration in Entra |
 | `REDIRECT_URI` | `http://localhost:8081/callback.php` locally, `https://lernzeit.datwick.at/callback.php` on a server. The same address must be registered as a redirect URI in Entra. |
-| `API_SCOPE` | `api://<client ID of the backend>/access_as_user` |
-| `BACKEND_URL` | URL of the backend. `http://lernzeit-backend:8080` if the backend container runs on the same host in the `lernzeit` network, otherwise the URL under which the backend is reachable, e.g. `https://<backend-domain>` |
+| `API_SCOPE` | Leave empty for now. Only set `api://<client ID>/access_as_user` (the same client ID as above) once the app registration exposes this scope, see "Tokens for the backend". |
+| `BACKEND_URL` | URL of the backend. `http://lernzeit-backend:8080` if the backend container runs on the same host in the `lernzeit` network, otherwise the URL under which the backend is reachable, e.g. `https://<backend-domain>`. Required: the sign-in asks the backend for the role. |
 
 Never commit .env files.
 
@@ -50,9 +50,26 @@ Never commit .env files.
 
 Register a single-tenant **Web** application in the school's Microsoft Entra tenant. Register the exact callback URL from REDIRECT_URI. Use the tenant and application GUIDs and the secret value in the private environment file.
 
-Create two app roles for users and groups with values `Student` and `Teacher`. In Enterprise applications, enable **Assignment required** and assign only verified BS Linz 2 students and teachers to their respective roles. The application checks the tenant and either role in the ID token. Test both roles and an unassigned account before release.
+Add the delegated Microsoft Graph permissions `openid`, `profile`, `offline_access` and `User.Read` and grant admin consent. No app roles are needed: the backend decides the role. Accounts without a role are denied.
 
-The sign-in flow uses OpenID Connect with PKCE. The PHP session ends on local logout or after at most one hour. API_SCOPE and BACKEND_URL are reserved for future API integration.
+Optional: under **Expose an API**, set the Application ID URI to `api://<client ID>`, add the scope `access_as_user`, add it under **API permissions** and grant admin consent. Then set `API_SCOPE`.
+
+The sign-in flow uses OpenID Connect with PKCE. After the return from Microsoft, `callback.php` calls `GET /api/me` on the backend and stores the role it returns. If the backend answers 403, the account is denied. If it cannot be reached, the sign-in fails.
+
+The PHP session has no fixed end. It ends on logout or 15 minutes after the last request. While a page is open, `auth/keepalive.js` calls `auth/keepalive.php` every 5 minutes, so the session lasts as long as the tab stays open.
+
+### Tokens for the backend
+
+All backend calls go through `callBackend()` in `auth/backend.php`, e.g. `callBackend('GET', '/api/classes', $_SESSION)`. The tokens stay in the PHP session and never reach the browser.
+
+| `API_SCOPE` | Sign-in requests | `Authorization: Bearer` | `X-Graph-Token` |
+|---|---|---|---|
+| empty | `openid profile offline_access User.Read` | ID token | Microsoft Graph access token |
+| set | `openid profile offline_access` and the API scope | access token for the API | not sent |
+
+One minute before the tokens expire, `callBackend()` renews them with the refresh token. If Microsoft refuses, for example because the account was disabled, it returns 401 without calling the backend. The page should then end the session and show the sign-in.
+
+Switching only means changing `API_SCOPE` in the `.env` and restarting the container. Emptying it switches back.
 
 ### Callback diagnostics
 

@@ -10,6 +10,7 @@ $loginConfigured = preg_match($guid, $tenantId) && preg_match($guid, $clientId)
     && ($localLogin || preg_match('~^https://[a-z0-9.-]+(:[0-9]+)?/callback\.php$~iD', $redirectUri));
 
 ini_set('session.use_strict_mode', '1');
+ini_set('session.gc_maxlifetime', '3600');
 session_name('lernzeit');
 session_set_cookie_params([
     'secure' => !$localLogin,
@@ -19,7 +20,10 @@ session_set_cookie_params([
 ]);
 session_start();
 header('Cache-Control: no-store');
-if (isset($_SESSION['user']) && ($_SESSION['expires'] ?? 0) <= time()) {
+if (isset($_SESSION['user']) && ($_SESSION['lastSeen'] ?? 0) < time() - 15 * 60) {
     $_SESSION = [];
+}
+if (isset($_SESSION['user'])) {
+    $_SESSION['lastSeen'] = time();
 }
 $user = $_SESSION['user'] ?? null;
