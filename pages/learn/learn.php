@@ -10,11 +10,10 @@
     <link rel="stylesheet" href="../../style.css">
 </head>
 <body>
-    <header class="site-header"></header>
-    <script src="../../partials/header.js"></script>
+    <?php require __DIR__ . '/../../partials/header.php'; ?>
 
     <main class="container lesson">
-        <a href="../../index.html" class="text-decoration-none">← Zur Themenübersicht</a>
+        <a href="../../index.php" class="text-decoration-none">← Zur Themenübersicht</a>
         <h1 class="h2 mt-4 mb-4" id="lessonTitle">Alle Lernkarten</h1>
         <section class="card p-4 p-sm-5" aria-labelledby="question">
             <div aria-live="polite">
@@ -29,9 +28,7 @@
         </section>
     </main>
 
-    <footer class="site-footer"></footer>
-    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../../partials/footer.js"></script>
+    <?php require __DIR__ . '/../../partials/footer.php'; ?>
     <script src="topics.js"></script>
     <script src="learn.js"></script>
 </body>

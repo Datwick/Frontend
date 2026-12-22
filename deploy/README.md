@@ -7,7 +7,7 @@ This folder contains everything needed to run the PHP frontend with Docker, eith
 | `deploy/frontend/` | PHP frontend |
 | `deploy/nginx/` | Example vHost for the server |
 
-Requirement: Docker with Compose (Docker Desktop or Docker Engine). The frontend needs a reachable backend. The backend can run on the same host (see `deploy/README.md` in the backend repository) or anywhere else.
+Requirement: Docker with Compose (Docker Desktop or Docker Engine). The frontend serves the PHP pages and does not require Microsoft credentials or Composer.
 
 Run all commands from the **root of the repository**. They work the same in PowerShell and Bash unless stated otherwise.
 
@@ -19,34 +19,11 @@ docker network create lernzeit
 
 If Docker reports `already exists`, the network is already there, for example because the backend is already set up. That is not an error. The network is needed even if the backend runs elsewhere, because the Compose file uses it.
 
-## 2. Create the `.env` file
+## Microsoft sign-in
 
-Copy `.env.example` to `.env` and fill it in.
+Microsoft Entra sign-in is being moved to the ASP.NET backend. The login page displays an unavailable message until the backend endpoints are ready. The registered redirect URI remains https://lernzeit.datwick.at/callback.php and the example nginx configuration forwards that path to the backend on port 8080. Enable this routing together with the backend authentication implementation. The frontend no longer handles the authorization callback or needs Entra settings.
 
-PowerShell:
-
-```
-Copy-Item deploy/frontend/.env.example deploy/frontend/.env
-```
-
-Bash:
-
-```
-cp deploy/frontend/.env.example deploy/frontend/.env
-```
-
-What goes where:
-
-| Value | Contents |
-|---|---|
-| `TENANT_ID`, `CLIENT_ID`, `CLIENT_SECRET` | from the app registration in Entra |
-| `REDIRECT_URI` | `http://localhost:8081/callback.php` locally, `https://<domain>/callback.php` on a server. The same address must be registered as a redirect URI in Entra. |
-| `API_SCOPE` | `api://<client ID of the backend>/access_as_user` |
-| `BACKEND_URL` | URL of the backend. `http://lernzeit-backend:8080` if the backend container runs on the same host in the `lernzeit` network, otherwise the URL under which the backend is reachable, e.g. `https://<backend-domain>` |
-
-Never commit `.env` files.
-
-## 3. Build and start the frontend image
+## 2. Build and start the frontend image
 
 The image is not pulled from a registry, it is built locally. If the `Dockerfile` is not in the repository root, replace `.` with the path to it.
 
@@ -65,7 +42,7 @@ docker compose -f deploy/frontend/docker-compose.yml down
 
 ## Additionally on a server
 
-- The Compose folder lives in `/opt/lernzeit/frontend`, the `.env` file with `chmod 600`.
+- The Compose folder lives in /opt/lernzeit/frontend.
 - Automatic deployment needs a GitHub self-hosted runner with the label `lernzeit` on the server.
 - nginx: copy `deploy/nginx/frontend.conf` to `/etc/nginx/sites-available/`, change `server_name` to the real domain and enable it:
 

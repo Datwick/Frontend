@@ -6,11 +6,8 @@ services:
     pull_policy: never
     container_name: lernzeit-frontend
     restart: unless-stopped
-    env_file: .env
     ports:
       - "127.0.0.1:8081:80"
-    volumes:
-      - ./callback-data:/var/lib/lernzeit
     networks:
       - lernzeit
 

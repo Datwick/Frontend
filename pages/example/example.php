@@ -3,23 +3,23 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>404 - Page not found | Lernzeit</title>
+    <title>Example | Lernzeit</title>
     <link rel="preload" href="../../assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="icon" type="image/svg+xml" href="../../assets/book.svg">
     <link rel="stylesheet" href="../../node_modules/bootstrap/dist/css/bootstrap.min.css">
     <link rel="stylesheet" href="../../style.css">
+    <link rel="stylesheet" href="example.css">
 </head>
 <body>
-    <header class="site-header" lang="de"></header>
-    <script src="../../partials/header.js"></script>
+    <?php require __DIR__ . '/../../partials/header.php'; ?>
     <main class="container py-4">
-        <h1>404 - Page not found</h1>
-        <p>The requested page could not be found.</p>
-        <a href="../../index.html">Back to home</a>
+        <h1 class="example-heading">Example page</h1>
+        <button id="exampleButton" type="button" class="btn btn-primary">Load example data</button>
+        <p id="exampleMessage" class="mt-3" role="status">Click the button to load local JSON.</p>
+        <a href="../../index.php">Back to home</a>
     </main>
 
-    <footer class="site-footer" lang="de"></footer>
-    <script src="../../node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="../../partials/footer.js"></script>
+    <?php require __DIR__ . '/../../partials/footer.php'; ?>
+    <script type="module" src="example.js"></script>
 </body>
 </html>

@@ -48,8 +48,7 @@ main h3,
 }
 
 .nav-link,
-.btn,
-.form-label {
+.btn {
     font-weight: 600;
 }
 
@@ -124,35 +123,6 @@ a,
 
 .lesson {
     max-width: 740px;
-}
-
-.form-control {
-    min-height: 46px;
-    border-color: #c8d1df;
-}
-
-.form-label {
-    font-size: .925rem;
-}
-
-.password-toggle {
-    position: absolute;
-    inset: 1px 1px 1px auto;
-    width: 44px;
-    border-radius: .375rem;
-    background: transparent;
-    border: 0;
-    color: #526179;
-}
-
-.password-toggle:hover {
-    color: var(--accent);
-    background: #edf3ff;
-}
-
-input[type="password"]+.password-toggle .eye-slash,
-#formStatus:empty {
-    display: none;
 }
 
 .site-footer {
