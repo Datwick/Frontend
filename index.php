@@ -1,3 +1,7 @@
+<?php
+require __DIR__ . '/auth/session.php';
+?>
+
 <!DOCTYPE html>
 <html lang="de">
 

@@ -6,6 +6,8 @@ services:
     pull_policy: never
     container_name: lernzeit-frontend
     restart: unless-stopped
+    environment:
+      BACKEND_URL: http://lernzeit-backend:8080
     ports:
       - "127.0.0.1:8081:80"
     networks:
