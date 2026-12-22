@@ -1,3 +1,11 @@
+<?php
+require __DIR__ . '/../../auth/session.php';
+if($user) {
+    header("Location: /index.php");
+    exit;
+}
+$loginError = $_GET['error'] ?? null;
+?>
 <!DOCTYPE html>
 <html lang="de">
 <head>
@@ -16,7 +24,12 @@
         <section class="card p-4 p-sm-5" aria-labelledby="accountTitle">
             <h1 class="h3 mb-3" id="accountTitle">Anmelden</h1>
             <p class="text-secondary">Verwende dein Microsoft-Schulkonto der BS Linz 2.</p>
-            <p class="alert alert-secondary mb-0" role="status">Die Microsoft-Anmeldung ist derzeit noch nicht verfügbar.</p>
+            <?php if($loginError): ?>
+                <p class="alert alert-danger" role="alert">
+                    <?= $loginError === 'denied' ? 'Für dieses Konto fehlt die Freigabe der BS Linz 2.' : 'Anmeldung fehlgeschlagen. Bitte versuche es erneut.' ?>
+                </p>
+            <?php endif; ?>
+            <a class ="btn btn-primary" href="/api/auth/login">Mit Microsoft anmelden</a>
         </section>
     </main>
     <?php require __DIR__ . '/../../partials/footer.php'; ?>

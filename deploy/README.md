@@ -21,7 +21,13 @@ If Docker reports `already exists`, the network is already there, for example be
 
 ## Microsoft sign-in
 
-Microsoft Entra sign-in is being moved to the ASP.NET backend. The login page displays an unavailable message until the backend endpoints are ready. The registered redirect URI remains https://lernzeit.datwick.at/callback.php and the example nginx configuration forwards that path to the backend on port 8080. Enable this routing together with the backend authentication implementation. The frontend no longer handles the authorization callback or needs Entra settings.
+The backend handles the Microsoft sign-in, the frontend only starts it. No Microsoft credentials are needed here.
+
+- The sign-in button opens `/api/auth/login`. After the sign-in, the backend sends the user to `/index.php`, or to `/pages/login/login.php?error=denied` or `?error=failed`.
+- The session cookie `lernzeit-session` belongs to the backend. `auth/session.php` passes it to `GET /api/me` and stores the answer in `$user`. `callBackend()` in `auth/backend.php` does the same for other backend calls.
+- `BACKEND_URL` in `deploy/frontend/docker-compose.yml` is the address of the backend inside the Docker network. Change it if the backend runs elsewhere.
+- While a page is open, `auth/keepalive.js` calls `/api/me` when the page loads and every 5 minutes, so the session lasts as long as the tab stays open.
+- Browser and backend must share one domain. nginx therefore passes `/callback.php` and `/api/` to the backend, see `deploy/nginx/frontend.conf`. Without nginx the pages work, but nobody can sign in.
 
 ## 2. Build and start the frontend image
 
