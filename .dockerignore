@@ -4,5 +4,13 @@
 .dockerignore
 Dockerfile
 deploy
-node_modules
-AGENTS.md
+.vscode
+**/node_modules
+**/vendor
+**/callback-data
+**/.env
+**/.env.*
+**/.npmrc
+**/auth.json
+**/*.log
+**/*.[mM][dD]

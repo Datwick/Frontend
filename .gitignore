@@ -1,4 +1,5 @@
 .env
 /node_modules/
-/AGENTS.md
+/vendor/
 callback-data/
+.vscode/
