@@ -3,7 +3,7 @@
 async function keepSessionAlive() {
     try {
         const response = await fetch("/api/me", {cache: "no-store"});
-        if(response.status === 401){
+        if (response.status === 401 || response.status === 403) {
             location.reload();
         }
     } catch {

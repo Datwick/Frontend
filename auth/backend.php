@@ -19,7 +19,13 @@ function currentUser(): ?array
         error_log('Backend session check failed with status ' . $response['status']);
     }
 
-    return $response['status'] === 200 ? $response['body'] : null;
+    $user = $response['body'];
+    if ($response['status'] !== 200 || !is_array($user) ||
+        !in_array($user['role'] ?? null, ['Student', 'Teacher'], true)) {
+        return null;
+    }
+
+    return $user;
 }
 
 /**
