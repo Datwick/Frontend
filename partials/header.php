@@ -26,7 +26,11 @@
             <div class="collapse navbar-collapse" id="siteMenu">
                 <div class="navbar-nav gap-sm-3 pt-2 pt-sm-0">
                     <a class="nav-link" href="/index.php"<?= $currentPage === "/index.php" ? ' aria-current="page"' : "" ?>>Home</a>
-                    <a class="nav-link" href="/pages/learn/learn.php"<?= $currentPage === "/pages/learn/learn.php" ? ' aria-current="page"' : "" ?>>Lernen</a>
+                    <?php if (($user['role'] ?? null) === 'Student'): ?>
+                    <a class="nav-link" href="/index.php#topicsTitle"<?= $currentPage === "/pages/learn/learn.php" ? ' aria-current="page"' : "" ?>>Lernen</a>
+                    <?php elseif (($user['role'] ?? null) === 'Teacher'): ?>
+                    <a class="nav-link" href="/pages/classes/classes.php"<?= $currentPage === "/pages/classes/classes.php" ? ' aria-current="page"' : "" ?>>Klassen</a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
