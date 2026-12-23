@@ -6,27 +6,32 @@
                 <img src="/assets/book.svg" width="34" height="34" alt="">
                 Lernzeit
             </a>
-            <?php if($user): ?>
-            <form class="order-sm-last ms-auto d-flex align-items-center gap-2" method="post" action="/api/auth/logout">
-                <span class="d-none d-md-inline"><?= htmlspecialchars($user['name'], ENT_QUOTES, 'UTF-8') ?></span>
-                <button class="btn btn-outline-primary" type="submit">Abmelden</button>
-            </form>
+            <?php if ($user): ?>
+                <button type="submit" class="btn btn-danger">
+                    <svg width="18" height="18" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+                        <path d="M14 4h6v16h-6M3 12h12m-5-5 5 5-5 5" />
+                    </svg>
+                    Logout
+                </button>
             <?php else: ?>
-            <a class="btn btn-primary order-sm-last ms-auto px-3" href="/pages/login/login.php"<?= $currentPage === "/pages/login/login.php" ? ' aria-current="page"' : "" ?>>
-                <svg class="d-none d-sm-block" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M14 4h6v16h-6M3 12h12m-5-5 5 5-5 5"/>
-                </svg>
-                Login
-            </a>
+                <a class="btn btn-primary order-sm-last ms-auto px-3" href="/pages/login/login.php" <?= $currentPage === "/pages/login/login.php" ? ' aria-current="page"' : "" ?>>
+                    <svg class="d-none d-sm-block" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M14 4h6v16h-6M3 12h12m-5-5 5 5-5 5" />
+                    </svg>
+                    Login
+                </a>
             <?php endif; ?>
             <button class="navbar-toggler ms-2 px-2 border-0" type="button" data-bs-toggle="collapse" data-bs-target="#siteMenu"
-                    aria-controls="siteMenu" aria-expanded="false" aria-label="Menü öffnen oder schließen">
+                aria-controls="siteMenu" aria-expanded="false" aria-label="Menü öffnen oder schließen">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="siteMenu">
                 <div class="navbar-nav gap-sm-3 pt-2 pt-sm-0">
-                    <a class="nav-link" href="/index.php"<?= $currentPage === "/index.php" ? ' aria-current="page"' : "" ?>>Home</a>
-                    <a class="nav-link" href="/pages/learn/learn.php"<?= $currentPage === "/pages/learn/learn.php" ? ' aria-current="page"' : "" ?>>Lernen</a>
+                    <a class="nav-link" href="/index.php" <?= $currentPage === "/index.php" ? ' aria-current="page"' : "" ?>>Home</a>
+                    <a class="nav-link" href="/pages/learn/learn.php" <?= $currentPage === "/pages/learn/learn.php" ? ' aria-current="page"' : "" ?>>Lernen</a>
                 </div>
             </div>
         </div>
